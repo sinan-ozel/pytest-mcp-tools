@@ -1885,6 +1885,7 @@ def pytest_collection_modifyitems(session, config, items):
     items.extend(test_items)
 
 
+@pytest.hookimpl(trylast=True)
 def pytest_collection_finish(session):
     """Print message about MCP tools tests after collection."""
     config = session.config
@@ -1913,7 +1914,3 @@ def pytest_collection_finish(session):
 
             if sse:
                 print("   ⚠️  SSE endpoint detected (deprecated)")
-
-
-# Use hookimpl with trylast to ensure this runs after terminal reporter
-pytest_collection_finish.trylast = True
