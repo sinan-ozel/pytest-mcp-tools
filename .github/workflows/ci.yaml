@@ -78,15 +78,12 @@ jobs:
       - name: Setup Docker
         uses: docker/setup-buildx-action@v2
 
-      - name: Install Docker Compose
-        run: |
-          sudo apt-get update
-          sudo apt-get install -y docker-compose
-
+      # Docker Compose v2 ships with the runner as `docker compose`; the old
+      # `docker-compose` package no longer provides a binary there.
       - name: Run Tests In Docker
         working-directory: tests
         run: |
-          docker-compose up --build --remove-orphans --force-recreate --abort-on-container-exit --exit-code-from test
+          docker compose up --build --remove-orphans --force-recreate --abort-on-container-exit --exit-code-from test
 
   detect-changes:
     name: Detect if Codebase Changed
